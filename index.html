@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Journal</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        sepia: {
+                            50: "rgb(var(--color-50) / <alpha-value>)",
+                            100: "rgb(var(--color-100) / <alpha-value>)",
+                            200: "rgb(var(--color-200) / <alpha-value>)",
+                            300: "rgb(var(--color-300) / <alpha-value>)",
+                            400: "rgb(var(--color-400) / <alpha-value>)",
+                            500: "rgb(var(--color-500) / <alpha-value>)",
+                            600: "rgb(var(--color-600) / <alpha-value>)",
+                            700: "rgb(var(--color-700) / <alpha-value>)",
+                            800: "rgb(var(--color-800) / <alpha-value>)",
+                            900: "rgb(var(--color-900) / <alpha-value>)",
+                        },
+                    },
+                    fontFamily: {
+                        typewriter: ["'Courier Prime'", "monospace"],
+                        serif: ["'Lora'", "serif"],
+                        sans: ["'Inter'", "sans-serif"],
+                        playfair: ["'Playfair Display'", "serif"],
+                        merriweather: ["'Merriweather'", "serif"],
+                        roboto: ["'Roboto Mono'", "monospace"],
+                    },
+                    typography: (theme) => ({
+                        DEFAULT: {
+                            css: {
+                                color: theme('colors.sepia.800'),
+                                fontFamily: 'inherit',
+                                blockquote: {
+                                    borderLeftColor: theme('colors.sepia.400'),
+                                    color: theme('colors.sepia.600'),
+                                    fontStyle: 'italic',
+                                },
+                                strong: {
+                                    color: theme('colors.sepia.900'),
+                                },
+                                b: {
+                                    color: theme('colors.sepia.900'),
+                                },
+                                a: {
+                                    color: theme('colors.sepia.900'),
+                                    textDecoration: 'underline',
+                                },
+                            },
+                        },
+                    }),
+                }
+            }
+        };
+    </script>
+    
+    <!-- Global Styles -->
+    <style type="text/tailwindcss">
+        @layer base {
+            :root {
+                /* Default (Sepia) - RGB Channels */
+                --color-50: 253 250 246;  /* #fdfaf6 */
+                --color-100: 247 242 233; /* #f7f2e9 */
+                --color-200: 236 225 208; /* #ece1d0 */
+                --color-300: 223 204 177; /* #dfccb1 */
+                --color-400: 205 176 140; /* #cdb08c */
+                --color-500: 185 148 109; /* #b9946d */
+                --color-600: 166 125 88;  /* #a67d58 */
+                --color-700: 139 103 74;  /* #8b674a */
+                --color-800: 113 85 63;   /* #71553f */
+                --color-900: 93 71 55;    /* #5d4737 */
+                --bg-pattern: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            }
+
+            .theme-midnight {
+                /* Midnight - Dark Slate Blue */
+                --color-50: 15 23 42;    /* #0f172a */
+                --color-100: 30 41 59;   /* #1e293b */
+                --color-200: 51 65 85;   /* #334155 */
+                --color-300: 71 85 105;  /* #475569 */
+                --color-400: 100 116 139;/* #64748b */
+                --color-500: 148 163 184;/* #94a3b8 */
+                --color-600: 203 213 225;/* #cbd5e1 */
+                --color-700: 226 232 240;/* #e2e8f0 */
+                --color-800: 241 245 249;/* #f1f5f9 */
+                --color-900: 248 250 252;/* #f8fafc */
+                --bg-pattern: none;
+            }
+
+            .theme-ivory {
+                /* Ivory - Clean Monochrome */
+                --color-50: 255 255 255; /* #ffffff */
+                --color-100: 249 250 251; /* #f9fafb */
+                --color-200: 229 231 235; /* #e5e7eb */
+                --color-300: 209 213 219; /* #d1d5db */
+                --color-400: 156 163 175; /* #9ca3af */
+                --color-500: 107 114 128; /* #6b7280 */
+                --color-600: 75 85 99;    /* #4b5563 */
+                --color-700: 55 65 81;    /* #374151 */
+                --color-800: 31 41 55;    /* #1f2937 */
+                --color-900: 17 24 39;    /* #111827 */
+                --bg-pattern: none;
+            }
+
+            .theme-forest {
+                /* Forest - Deep Greens */
+                --color-50: 246 252 248;  /* #f6fcf8 */
+                --color-100: 236 247 239; /* #ecf7ef */
+                --color-200: 209 235 217; /* #d1ebd9 */
+                --color-300: 169 217 186; /* #a9d9ba */
+                --color-400: 114 191 143; /* #72bf8f */
+                --color-500: 77 166 109;  /* #4da66d */
+                --color-600: 53 133 83;   /* #358553 */
+                --color-700: 39 102 65;   /* #276641 */
+                --color-800: 27 67 50;    /* #1b4332 */
+                --color-900: 8 28 21;     /* #081c15 */
+                --bg-pattern: url('https://www.transparenttextures.com/patterns/green-dust-and-scratches.png');
+            }
+
+            .theme-rose {
+                /* Rose - Vintage Pink/Red */
+                --color-50: 255 245 247;  /* #fff5f7 */
+                --color-100: 255 228 233; /* #ffe4e9 */
+                --color-200: 254 205 215; /* #fecdd7 */
+                --color-300: 253 164 180; /* #fda4b4 */
+                --color-400: 251 113 133; /* #fb7185 */
+                --color-500: 244 63 94;   /* #f43f5e */
+                --color-600: 225 29 72;   /* #e11d48 */
+                --color-700: 190 18 60;   /* #be123c */
+                --color-800: 159 18 57;   /* #9f1239 */
+                --color-900: 80 16 30;    /* #50101e */
+                --bg-pattern: url('https://www.transparenttextures.com/patterns/shattered-island.png');
+            }
+
+            .theme-ocean {
+                /* Ocean - Calming Blues */
+                --color-50: 240 249 255;  /* #f0f9ff */
+                --color-100: 224 242 254; /* #e0f2fe */
+                --color-200: 186 230 253; /* #bae6fd */
+                --color-300: 125 211 252; /* #7dd3fc */
+                --color-400: 56 189 248;  /* #38bdf8 */
+                --color-500: 14 165 233;  /* #0ea5e9 */
+                --color-600: 2 132 199;   /* #0284c7 */
+                --color-700: 3 105 161;   /* #0369a1 */
+                --color-800: 7 89 133;    /* #075985 */
+                --color-900: 12 74 110;   /* #0c4a6e */
+                --bg-pattern: none;
+            }
+
+            body {
+                @apply bg-sepia-50 text-sepia-900 transition-colors duration-500;
+                background-image: var(--bg-pattern);
+            }
+
+            /* Rich Text Styles */
+            .prose-content p {
+                @apply mb-6 leading-relaxed;
+            }
+            .prose-content blockquote {
+                @apply pl-6 border-l-2 border-sepia-400 italic text-sepia-600 my-6;
+            }
+            .prose-content ul {
+                @apply list-disc list-inside mb-6 space-y-2;
+            }
+            .prose-content ol {
+                @apply list-decimal list-inside mb-6 space-y-2;
+            }
+            
+            /* Editor specific */
+            [contenteditable]:empty:before {
+                content: attr(data-placeholder);
+                @apply text-sepia-400 italic;
+            }
+            [contenteditable]:focus {
+                @apply outline-none;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-sepia-400/50 rounded-full hover:bg-sepia-500/80 transition-colors;
+        }
+        
+        .journal-note {
+            @apply mb-16 border-b border-sepia-200 pb-16 last:border-0;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="h-screen overflow-hidden selection:bg-sepia-300 selection:text-sepia-900 theme-sepia font-typewriter">
+    <div id="root" class="h-full flex"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
